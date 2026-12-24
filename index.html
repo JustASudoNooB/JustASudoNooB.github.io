@@ -116,13 +116,6 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .chip[aria-pressed="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .fine{font-size:.74rem;color:var(--muted);margin-top:10px;font-family:var(--f-mono)}
-.gst-in{width:100%;font-family:var(--f-mono);font-size:clamp(1rem,2.6vw,1.3rem);letter-spacing:.14em;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--fg);text-transform:uppercase}
-.gst-cells{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:3px;margin-top:10px}
-.gst-cells span{font-family:var(--f-mono);font-size:.78rem;text-align:center;padding:7px 0;border-radius:6px;background:var(--raise)}
-.g-state{box-shadow:inset 0 -2px 0 var(--accent-2)}.g-pan{box-shadow:inset 0 -2px 0 var(--accent)}.g-ent{box-shadow:inset 0 -2px 0 var(--muted)}.g-chk{box-shadow:inset 0 -2px 0 var(--gain)}.g-bad{box-shadow:inset 0 -2px 0 var(--loss);color:var(--loss)}
-.gst-verdict{display:flex;gap:8px;align-items:center;margin-top:12px;font-weight:600}
-.gst-verdict i{width:10px;height:10px;border-radius:50%;background:var(--muted)}
-.gst-verdict.ok{color:var(--gain)}.gst-verdict.ok i{background:var(--gain)}.gst-verdict.bad{color:var(--loss)}.gst-verdict.bad i{background:var(--loss)}
 .kv3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:12px;font-size:.82rem}
 @media (max-width:520px){.kv3{grid-template-columns:1fr}}
 .kv3 div{background:var(--bg);padding:10px 12px;min-width:0}
@@ -137,11 +130,43 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 /* experience */
 .xp .r{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:24px;align-items:baseline;padding:28px 0;border-top:1px solid var(--line);text-decoration:none;transition:padding .3s}
 .xp .r:last-child{border-bottom:1px solid var(--line)}
-.xp .r:hover{padding-left:14px}
-.xp .r b{font-size:clamp(1.6rem,3.4vw,2.6rem);letter-spacing:-.04em;font-weight:600;line-height:1}
+.xp .r:not(.dm):hover{padding-left:14px}
+.xp .r>div>b{font-size:clamp(1.6rem,3.4vw,2.6rem);letter-spacing:-.04em;font-weight:600;line-height:1}
 .xp .r p{margin:10px 0 0;color:var(--muted);max-width:62ch}
 .xp .r .lab{white-space:nowrap}
+.xp .r ul{list-style:none;padding:0;margin:14px 0 0;color:var(--muted);display:grid;gap:8px;max-width:62ch}
+.xp .r li{padding-left:22px;position:relative}
+.xp .r li::before{content:"→";position:absolute;left:0;color:var(--accent)}
 @media (max-width:760px){.xp .r{grid-template-columns:1fr;gap:8px}}
+
+.xp .inst{margin-top:22px;max-width:700px}
+.xp .dm p.fine{margin-top:12px;max-width:none}
+.rk{display:grid;grid-template-columns:minmax(64px,1.2fr) repeat(5,minmax(0,1fr));gap:4px;margin-top:14px}
+.rk span{font-family:var(--f-mono);font-size:.66rem;color:var(--muted);align-self:center;overflow-wrap:anywhere}
+.rk .h{text-align:center;font-size:.6rem}
+.rk button{height:38px;border:1px solid var(--line);border-radius:9px;background:var(--raise);color:var(--fg);font-family:var(--f-mono);font-size:.82rem;cursor:pointer;padding:0}
+.rk button:disabled{cursor:default}
+.rk button[aria-pressed="true"]{outline:2px solid var(--fg);outline-offset:1px}
+.rk button.s1{background:#2a2417}.rk button.s2{background:#4b3d20}.rk button.s3{background:#7d6330}.rk button.s4{background:#c2974a;color:#07080B}.rk button.s5{background:#ffc567;color:#07080B}
+.evs{display:grid;margin-top:14px;border-top:1px solid var(--line)}
+.evs button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--fg);font:inherit;font-size:.9rem;line-height:1.35;padding:10px 0;cursor:pointer}
+.evs small{color:var(--muted);font-family:var(--f-mono);font-size:.68rem}
+.evs em{font:500 .8rem var(--f-mono);color:var(--accent-2);grid-row:1/3;grid-column:2;align-self:center}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.act .chip{padding:11px 16px}
+.act .go{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.rep{margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:14px;font-size:.9rem}
+.rep div{margin-top:5px}.rep div:first-child{margin-top:0}
+.rep code,.cowlog{font-family:var(--f-mono);font-size:.72rem;color:var(--gain);overflow-wrap:anywhere}
+.field{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:linear-gradient(#16251d 0 30%,#1d3a28 30%)}
+.cow{position:absolute;width:23%;aspect-ratio:1.5;background:none;border:2px solid transparent;border-radius:4px;padding:0;color:var(--fg);animation:graze 9s ease-in-out infinite alternate}
+.cow svg{width:100%;height:100%;display:block}
+.cow span{position:absolute;left:-2px;bottom:100%;font:500 .64rem/1 var(--f-mono);background:var(--accent);color:var(--bg);padding:3px 5px;white-space:nowrap;visibility:hidden}
+.field.on .cow{border-color:var(--accent);cursor:pointer}.field.on .cow span{visibility:visible}
+.field.on .cow.done{border-color:var(--gain)}.field.on .cow.done span{background:var(--gain)}
+.cow.lying svg{transform:translateY(12%) scaleY(.76)}.cow.lying .leg{display:none}.cow.eating .head{transform:translate(2px,17px)}
+@keyframes graze{to{transform:translateX(16%)}}
+@media (prefers-reduced-motion:reduce){.cow{animation:none}}
 
 .contact{text-align:left}
 .contact h2{font-size:clamp(3.4rem,13vw,11rem);line-height:.85;letter-spacing:-.06em;font-weight:800}
@@ -194,13 +219,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   <div class="hero">
     <canvas id="field" aria-hidden="true"></canvas>
     <div class="wrap">
-      <span class="lab">Credit &amp; market risk · Deutsche Bank · BITS Pilani ’27</span>
+      <span class="lab">Credit &amp; market risk · Deutsche Bank intern, 2026 · BITS Pilani ’27</span>
       <h1><span class="ln"><span>Akhand</span></span><span class="ln"><span>Raj.</span></span></h1>
       <div class="hero-foot">
-        <p>I model <em>credit, rate and options risk</em> in Python and SQL, and I write the tests that prove every number. Move your cursor over the curves.</p>
+        <p>I model <em>credit, rate and options risk</em> in Python and SQL, with tests behind the numbers. Move your cursor over the curves.</p>
         <div class="ctas"><a class="btn pri mag" href="#work">See the work</a><a class="btn mag" href="https://www.linkedin.com/in/akhand-raj-236b8b34a" target="_blank" rel="noopener">LinkedIn ↗</a></div>
       </div>
-      <span class="now"><i aria-hidden="true"></i>Now: running the NIFTY options desk on ten years of NSE files</span>
+      <span class="now"><i aria-hidden="true"></i>Now: preparing for CFA Level I, May 2027</span>
     </div>
   </div>
 
@@ -213,7 +238,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     <div class="wrap">
       <div class="nums rv">
         <div><b>589k</b><span>real loans reviewed in the LendingClub credit study</span></div>
-        <div><b>700+</b><span>tests across eight codebases</span></div>
+        <div><b>406</b><span>tests passing in four public repos, run on clean copies on 23 Dec 2026</span></div>
         <div><b>2.2bp</b><span>NSS curve-fit RMSE on INR G-Secs</span></div>
         <div><b>2k+</b><span>GRID11 jerseys sold</span></div>
       </div>
@@ -263,18 +288,69 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 
         <article class="card" style="--i:1">
           <div>
-            <div class="pills"><span class="pill tested">BUILT · 119 TESTS</span><span class="pill build">REAL-DATA RUN NEXT</span></div>
+            <div class="pills"><span class="pill live">PUBLIC</span><span class="pill tested">TESTED · 182</span></div>
+            <h3>INR Fixed Income Risk Lab</h3>
+            <p class="lead">A ₹100 Cr G-Sec portfolio hedged against a deferred-annuity liability book, from curve fitting to collateral.</p>
+            <ul><li>Nelson-Siegel-Svensson fit at 2.2 bps RMSE</li><li>Key-rate durations from triangular bumps, PCA on yield changes</li><li>Nine full-revaluation scenarios incl. 2013 Taper Tantrum and 2008</li><li>OIS pricing, PV01-neutral hedge, KRD-matched swap ladder by constrained least squares</li><li>Eight limits on a RAG breach monitor, collateral and LCR module</li></ul>
+            <div class="tags"><span>Python</span><span>NumPy</span><span>SciPy</span><span>SQLite</span><span>pytest</span></div>
+            <div class="links"><a class="btn pri" href="https://github.com/JustASudoNooB/inr-fixed-income-risk-lab" target="_blank" rel="noopener">Source ↗</a></div>
+          </div>
+          <div class="inst">
+            <span class="lab">GFC 2008 scenario · surplus P&amp;L</span>
+            <div class="bars" style="margin-top:18px">
+              <div class="bar2"><span>Unhedged</span><div class="track"><i style="right:8%;width:80%;background:var(--loss)"></i><span class="z"></span></div><span class="v neg">−₹27.1 Cr</span></div>
+              <div class="bar2"><span>Swap ladder</span><div class="track"><i style="left:92%;width:2%;background:var(--gain)"></i><span class="z"></span></div><span class="v pos">+₹0.6 Cr</span></div>
+            </div>
+            <div class="outs" style="margin-top:22px"><div><span>Duration gap</span><b>−9.32y</b></div><div><span>Modules</span><b>16</b></div><div><span>Variance removed</span><b>99.2%</b></div></div>
+            <p class="fine">Synthetic INR G-Sec data, nine scenarios; a single 10Y swap removes 77.9%. Try the curve and bond instruments in the Lab below.</p>
+          </div>
+        </article>
+
+        <article class="card" style="--i:2">
+          <div>
+            <div class="pills"><span class="pill live">REAL DATA · INDEX LAYER</span><span class="pill tested">TESTED · 30</span></div>
+            <h3>AMRIP indices</h3>
+            <p class="lead">The multi-asset half of my work: not which fund or stock, but which asset classes and how much of each. Its index layer runs two rules-based indices in INR the way an index provider runs them.</p>
+            <ul>
+              <li><b>MAVT</b>: inverse-vol weights on Nifty, Nasdaq-100, gold and G-Secs, scaled to an 8% vol target; 10.2% a year since 2012 at 7.8% realised volatility, worst drawdown −11% against Nifty’s −36%</li>
+              <li><b>XMOM</b>: 12-1 month cross-asset momentum, top two assets, cash when trends turn; 17.2% a year since 2013, Sharpe 0.81</li>
+              <li>Written rulebook, T+1 execution, trading costs and a 50 bp fee charged daily. It also states the weak spot: without the Nasdaq-100, MAVT drops to 7.2% a year</li>
+              <li>Checks before publication caught missed ETF split adjustments (×10, ×100), stale prints and bars on exchange holidays in the Yahoo data</li>
+              <li>An independent holdings-based recalculation agrees with the published levels on every day of both indices; options on the indices with a delta-hedging study</li>
+            </ul>
+            <div class="tags"><span>Python</span><span>pandas</span><span>yfinance</span><span>pytest</span></div>
+            <div class="links"><a class="btn pri" href="https://github.com/JustASudoNooB/amrip" target="_blank" rel="noopener">Source ↗</a></div>
+          </div>
+          <div class="inst">
+            <div class="ihd"><span class="lab" id="amTitle">Growth of 100, since 2012</span></div>
+            <div class="cv"><canvas id="amCv" aria-label="MAVT and XMOM index levels against Nifty 50"></canvas></div>
+            <div class="lg"><span><i style="background:var(--accent)"></i>MAVT</span><span><i style="background:var(--accent-2)"></i>XMOM</span><span><i style="background:var(--muted)"></i>Nifty 50</span></div>
+            <div class="chips" id="amChips" role="group" aria-label="View" style="margin-top:12px">
+              <button class="chip" type="button" data-v="growth" aria-pressed="true">Growth</button>
+              <button class="chip" type="button" data-v="dd" aria-pressed="false">Drawdown</button>
+              <button class="chip" type="button" data-v="covid" aria-pressed="false">Covid crash</button>
+              <button class="chip" type="button" data-v="taper" aria-pressed="false">Taper tantrum</button>
+              <button class="chip" type="button" data-v="hikes" aria-pressed="false">2022 rate hikes</button>
+            </div>
+            <div class="outs"><div><span>MAVT</span><b id="amM"></b></div><div><span>XMOM</span><b id="amX"></b></div><div><span>Nifty 50</span><b id="amN"></b></div></div>
+            <p class="fine" id="amNote">Back-calculated on Yahoo Finance closes, after fees and costs, with constituents chosen in hindsight. The chart is the first October 2026 build, which included Nasdaq-100 dividends; the repo’s current build leaves them out, so its returns are slightly lower.</p>
+          </div>
+        </article>
+
+        <article class="card" style="--i:3">
+          <div>
+            <div class="pills"><span class="pill tested">BUILT · 119 TESTS</span><span class="pill live">REAL NSE DATA, 2016–2026</span></div>
             <h3>NIFTY Vol Desk</h3>
             <p class="lead">End-of-day NIFTY options analytics, from NSE’s raw bhavcopy files to a website that shows what option prices imply after every close.</p>
             <ul>
               <li>Forwards from put-call parity, Black-76 vols and Greeks on every strike; SVI smiles joined into an arbitrage-checked surface with Dupire local vol</li>
               <li>India VIX rebuilt from the chain with NSE’s own method; the implied distribution behind a fan of ranges and the odds of any level</li>
               <li>Black, SABR, Merton, Heston, Bates and local vol fitted each day, then priced on exotics to measure model risk; Heston by COS matches the published benchmark to six decimals</li>
-              <li>Straddle and iron-fly backtests with NSE taxes, slippage and SPAN-style margin, picked in-sample and judged out of sample, with P&amp;L split into theta, gamma and vega</li>
+              <li>Straddle and iron-fly backtests with NSE taxes, slippage and SPAN-style margin. The rule picked on 2016–23 data (Sharpe 0.21) made 1.19 on 146 unseen trades in 2024–26, with P&amp;L split into theta, gamma and vega</li>
               <li>A strategy builder, a delta-hedging simulator, a structured-note pricer and the twelve standard pricing models explained in plain language</li>
             </ul>
             <div class="tags"><span>Python</span><span>SciPy</span><span>React</span><span>TypeScript</span><span>ECharts</span><span>pytest</span></div>
-            <div class="links"><a class="btn pri" href="https://justasudonoob.github.io/nifty-options-analytics/" target="_blank" rel="noopener">Open the desk ↗</a><a class="btn" href="https://github.com/JustASudoNooB/nifty-options-analytics" target="_blank" rel="noopener">Source ↗</a></div>
+            <div class="links"><span class="btn" style="cursor:default">Code private, walkthrough on request</span></div>
           </div>
           <div class="inst">
             <div class="ihd"><span class="lab">What the skew does to the odds</span></div>
@@ -291,37 +367,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
           </div>
         </article>
 
-        <article class="card" style="--i:2">
-          <div>
-            <div class="pills"><span class="pill live">REAL DATA · INDEX LAYER</span><span class="pill tested">TESTED · 30</span></div>
-            <h3>AMRIP indices</h3>
-            <p class="lead">The multi-asset half of my work: not which fund or stock, but which asset classes and how much of each. Its index layer runs two rules-based indices in INR the way an index provider runs them.</p>
-            <ul>
-              <li><b>MAVT</b>: inverse-vol weights on Nifty, Nasdaq-100, gold and G-Secs, scaled to an 8% vol target; 10.7% a year since 2012 at 7.9% realised volatility, worst drawdown −12% against Nifty’s −36%</li>
-              <li><b>XMOM</b>: 12-1 month cross-asset momentum, top two assets, cash when trends turn; 18.5% a year since 2013, Sharpe 0.88</li>
-              <li>Written rulebook, T+1 execution, trading costs and a 50 bp fee charged daily</li>
-              <li>Checks before publication caught missed ETF split adjustments (×10, ×100), stale prints and bars on exchange holidays in the Yahoo data</li>
-              <li>An independent holdings-based recalculation agrees with the published levels on every day of both indices; options on the indices with a delta-hedging study</li>
-            </ul>
-            <div class="tags"><span>Python</span><span>pandas</span><span>yfinance</span><span>pytest</span></div>
-          </div>
-          <div class="inst">
-            <div class="ihd"><span class="lab" id="amTitle">Growth of 100, since 2012</span></div>
-            <div class="cv"><canvas id="amCv" aria-label="MAVT and XMOM index levels against Nifty 50"></canvas></div>
-            <div class="lg"><span><i style="background:var(--accent)"></i>MAVT</span><span><i style="background:var(--accent-2)"></i>XMOM</span><span><i style="background:var(--muted)"></i>Nifty 50</span></div>
-            <div class="chips" id="amChips" role="group" aria-label="View" style="margin-top:12px">
-              <button class="chip" type="button" data-v="growth" aria-pressed="true">Growth</button>
-              <button class="chip" type="button" data-v="dd" aria-pressed="false">Drawdown</button>
-              <button class="chip" type="button" data-v="covid" aria-pressed="false">Covid crash</button>
-              <button class="chip" type="button" data-v="taper" aria-pressed="false">Taper tantrum</button>
-              <button class="chip" type="button" data-v="hikes" aria-pressed="false">2022 rate hikes</button>
-            </div>
-            <div class="outs"><div><span>MAVT</span><b id="amM"></b></div><div><span>XMOM</span><b id="amX"></b></div><div><span>Nifty 50</span><b id="amN"></b></div></div>
-            <p class="fine" id="amNote">Back-calculated on Yahoo Finance closes, after fees and costs. Constituents were chosen with hindsight; the rulebook says so.</p>
-          </div>
-        </article>
-
-        <article class="card" style="--i:3">
+        <article class="card" style="--i:4">
           <div>
             <div class="pills"><span class="pill live">REAL NSE DATA</span><span class="pill tested">TESTED · 82</span></div>
             <h3>nsepipe</h3>
@@ -333,7 +379,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
               <li>DuckDB with SQL views, a point-in-time feature panel with a no-lookahead test, an interactive QC report and CI</li>
             </ul>
             <div class="tags"><span>Python</span><span>pandas</span><span>DuckDB</span><span>SQL</span><span>pytest</span></div>
-            <div class="links"><a class="btn pri" href="https://github.com/JustASudoNooB/nsepipe" target="_blank" rel="noopener">Source ↗</a></div>
+            <div class="links"><span class="btn" style="cursor:default">Code private, walkthrough on request</span></div>
           </div>
           <div class="inst">
             <div class="ihd"><span class="lab">Split, bonus or a real move?</span></div>
@@ -351,34 +397,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
           </div>
         </article>
 
-
-        <article class="card" style="--i:4">
-          <div>
-            <div class="pills"><span class="pill tested">TESTED · 171</span></div>
-            <h3>INR Fixed Income Risk Lab</h3>
-            <p class="lead">A ₹100 Cr G-Sec portfolio hedged against a deferred-annuity liability book, from curve fitting to collateral.</p>
-            <ul><li>Nelson-Siegel-Svensson fit at 2.2 bps RMSE</li><li>Key-rate durations from triangular bumps, PCA on yield changes</li><li>Nine full-revaluation scenarios incl. 2013 Taper Tantrum and 2008</li><li>OIS pricing, PV01-neutral hedge, KRD-matched swap ladder by constrained least squares</li><li>Eight limits on a RAG breach monitor, collateral and LCR module</li></ul>
-            <div class="tags"><span>Python</span><span>NumPy</span><span>SciPy</span><span>SQLite</span><span>pytest</span></div>
-          </div>
-          <div class="inst">
-            <span class="lab">GFC 2008 scenario · portfolio P&amp;L</span>
-            <div class="bars" style="margin-top:18px">
-              <div class="bar2"><span>Unhedged</span><div class="track"><i style="right:8%;width:80%;background:var(--loss)"></i><span class="z"></span></div><span class="v neg">−₹27.1 Cr</span></div>
-              <div class="bar2"><span>Swap ladder</span><div class="track"><i style="left:92%;width:2%;background:var(--gain)"></i><span class="z"></span></div><span class="v pos">+₹0.6 Cr</span></div>
-            </div>
-            <div class="outs" style="margin-top:22px"><div><span>Duration gap</span><b>−9.32y</b></div><div><span>Modules</span><b>16</b></div><div><span>Bump-fix variance cut</span><b>99.9%</b></div></div>
-            <p class="fine">Synthetic INR G-Sec data. Try the curve and bond instruments in the Lab below.</p>
-          </div>
-        </article>
-
         <article class="card" style="--i:5">
           <div>
-            <div class="pills"><span class="pill live">LIVE · 121 TESTS</span></div>
+            <div class="pills"><span class="pill live">LIVE · 162 TESTS</span></div>
             <h3>MFRIP</h3>
             <p class="lead">Mutual fund research for Indian investors, deployed and open to anyone.</p>
             <ul><li>Monte Carlo SIP goal cone (try it)</li><li>Walk-forward, out-of-sample validation of fund rankings</li><li>Capital-gains tax per SIP instalment, 12-month boundary handled</li><li>Calendar-year returns, seed database so it boots offline</li></ul>
             <div class="tags"><span>Python</span><span>Streamlit</span><span>pandas</span><span>SciPy</span></div>
-            <div class="links"><a class="btn pri" href="https://mfripmain.streamlit.app" target="_blank" rel="noopener">Open the app ↗</a><a class="btn" href="https://github.com/JustASudoNooB/MFRIP" target="_blank" rel="noopener">Source ↗</a></div>
+            <div class="links"><a class="btn pri" href="https://mfripfixed.streamlit.app" target="_blank" rel="noopener">Open the app ↗</a><a class="btn" href="https://github.com/JustASudoNooB/MFRIP" target="_blank" rel="noopener">Source ↗</a></div>
           </div>
           <div class="inst">
             <div class="cv"><canvas id="sipCv" aria-label="SIP goal cone"></canvas></div>
@@ -389,7 +415,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
               <div><label for="sipVol">Volatility <output id="sipVolO"></output></label><input id="sipVol" type="range" min="4" max="28" step="1" value="16"></div>
             </div>
             <div class="outs"><div><span>Invested</span><b id="sipInv"></b></div><div><span>Median</span><b id="sipP50"></b></div><div><span>P10–P90</span><b id="sipBand"></b></div></div>
-            <p class="fine">Illustration. Returns are assumptions, not advice.</p>
+            <p class="fine">Illustration. Returns are assumptions, not advice. The app sleeps when idle: press the wake button and give it a minute or two.</p>
           </div>
         </article>
 
@@ -397,8 +423,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
           <div>
             <div class="pills"><span class="pill live">LIVE · INSTALLABLE</span></div>
             <h3>Compound</h3>
-            <p class="lead">A daily ledger of promises made and kept. I built it for myself and use it every day on iPhone and iPad.</p>
-            <ul><li>Plan the day, tick tasks off, earn XP, close the day out</li><li>Sticky-note promises, peeled off only when kept</li><li>Goal deadlines on a live departures board</li><li>Compound-growth chart of the habit, with levels</li><li>Offline voice coach, male or female; data never leaves the device</li></ul>
+            <p class="lead">A daily ledger of promises made and kept. I built it for my own use on iPhone, iPad and Android.</p>
+            <ul><li>Plan the day, tick tasks off, earn XP, close the day out</li><li>Sticky-note promises, peeled off only when kept</li><li>Goal deadlines on a live departures board</li><li>Compound-growth chart of the habit, with levels</li><li>Offline voice coach, male or female; data stays on the device unless you turn on sync</li></ul>
             <div class="tags"><span>PWA</span><span>JavaScript</span><span>Service worker</span><span>Offline-first</span></div>
             <div class="links"><a class="btn pri" href="https://justasudonoob.github.io/Compound/" target="_blank" rel="noopener">Open Compound ↗</a><a class="btn" href="https://github.com/JustASudoNooB/Compound" target="_blank" rel="noopener">Source ↗</a></div>
           </div>
@@ -411,46 +437,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
           </div>
         </article>
 
-        <article class="card" style="--i:7">
-          <div>
-            <div class="pills"><span class="pill build">IN BUILD · 79 TESTS</span></div>
-            <h3>InvoiceIQ</h3>
-            <p class="lead">Invoice extraction and GST compliance checks for small businesses, exporting straight into Tally.</p>
-            <ul><li>Official GSTIN checksum (running beside this)</li><li>GST arithmetic enforced on every line item</li><li>Tesseract OCR, Tally XML and Excel/CSV export, voice-enabled review console</li></ul>
-            <div class="tags"><span>FastAPI</span><span>SQLAlchemy</span><span>Tesseract</span></div>
-          </div>
-          <div class="inst">
-            <label for="gst" class="lab" style="display:block;margin-bottom:8px">Type any GSTIN</label>
-            <input id="gst" class="gst-in" maxlength="15" autocomplete="off" spellcheck="false" value="27AAPFU0939F1ZV">
-            <div class="gst-cells" id="gstCells" aria-hidden="true"></div>
-            <div class="gst-verdict" id="gstV"><i></i><span></span></div>
-            <div class="kv3"><div><span>State</span><b id="gS"></b></div><div><span>PAN · holder</span><b id="gP"></b></div><div><span>Check</span><b id="gC"></b></div></div>
-            <div class="chips" style="margin-top:12px"><button class="chip" type="button" data-gst="27AAPFU0939F1ZV">Valid</button><button class="chip" type="button" data-gst="29AAGCB7383J1Z4">Another valid</button><button class="chip" type="button" data-gst="27AAPFU0939F1ZA">One wrong char</button></div>
-          </div>
-        </article>
-
-        <article class="card" style="--i:8">
-          <div>
-            <div class="pills"><span class="pill build">IN BUILD · 94 TESTS</span></div>
-            <h3>EEIP</h3>
-            <p class="lead">Single-company equity analysis where no number appears without its interpretation, context, limitations and source.</p>
-            <ul><li>Eight engines, from research priority to multibagger potential</li><li>12 financial metrics with conditional caveats</li><li>P/E, P/B, EV/EBITDA and a reverse DCF</li><li>Return decomposition and ROCE fade, validated walk-forward</li></ul>
-            <div class="tags"><span>FastAPI</span><span>React</span><span>TypeScript</span></div>
-          </div>
-          <div class="inst">
-            <span class="lab">How a metric is shown · example</span>
-            <div style="font-size:4.2rem;font-weight:700;letter-spacing:-.05em;line-height:1;margin-top:12px">18.4<span style="font-size:1.6rem;color:var(--muted)">% ROCE</span></div>
-            <div class="outs" style="grid-template-columns:1fr 1fr">
-              <div><span>Interpretation</span><b class="prose">₹18.40 operating profit per ₹100 of capital employed</b></div>
-              <div><span>Context</span><b class="prose">Read against own 5-yr and sector medians</b></div>
-              <div><span>Limitations</span><b class="prose">Year-end capital flatters after late capex</b></div>
-              <div><span>Source</span><b class="prose">Annual report, standalone statements</b></div>
-            </div>
-          </div>
-        </article>
-
       </div>
-      <div class="also rv"><span class="lab">Also built</span><span class="btn" style="cursor:default">Recon · job-fit Chrome extension <span class="lab" style="margin-left:6px">private</span></span><a class="btn" href="https://grid11.in" target="_blank" rel="noopener">GRID11 ERP · FastAPI ↗</a><a class="btn" href="https://github.com/JustASudoNooB" target="_blank" rel="noopener">Everything on GitHub ↗</a></div>
+      <div class="also rv"><span class="lab">Also built</span><span class="btn" style="cursor:default">Recon · job-fit Chrome extension <span class="lab" style="margin-left:6px">private</span></span><a class="btn" href="https://grid11.in" target="_blank" rel="noopener">GRID11 store ↗</a><a class="btn" href="https://github.com/JustASudoNooB" target="_blank" rel="noopener">Everything on GitHub ↗</a></div>
     </div>
   </section>
 
@@ -483,17 +471,38 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     <div class="wrap">
       <div class="sh rv"><h2>Experience</h2><p>Each time, a manual process became code someone else can rerun.</p></div>
       <div class="xp">
-        <div class="r rv"><span class="lab">Jun 2026 – now</span><div><b>Deutsche Bank</b><p>Risk Analyst intern, Enterprise &amp; Treasury Risk Management. Rebuilt credit-loss provisioning as a 13-module Python pipeline across three US entities, tied to control totals exactly, with 34 regression tests; traced a customer-ID mapping that was silently merging separate borrowers. Rebuilt the weekly enterprise risk report as one deterministic script.</p></div><span class="lab">Mumbai</span></div>
-        <div class="r rv"><span class="lab">May – Aug 2024</span><div><b>Areete Business Solutions</b><p>Machine Learning intern. CNN document classifier, 10,000 docs a day at 98% accuracy (from 85%), 60% less manual sorting.</p></div><span class="lab">Remote</span></div>
+        <div class="r rv dm"><span class="lab">Jul – Dec 2026</span><div><b>Deutsche Bank</b><p>Risk Analyst intern, Enterprise &amp; Treasury Risk Management.</p>
+          <ul>
+            <li>Built country and enterprise risk monitoring that tags events by country, industry, risk type and severity, read alongside equity, rates, FX, commodity and volatility indicators.</li>
+            <li>Rebuilt the weekly enterprise risk report as one Python script that gives the same output from the same input.</li>
+          </ul>
+          <div class="inst" id="rk">
+            <div class="ihd"><span class="lab">Try the idea</span><span class="lab">Invented data</span></div>
+            <div class="chips" id="rkInd" role="group" aria-label="Industry"></div>
+            <div class="ctl" style="grid-template-columns:1fr"><div><label for="rkMin">Lowest severity shown <output id="rkMinO">1</output></label><input id="rkMin" type="range" min="1" max="5" step="1" value="1"></div></div>
+            <div class="rk" id="rkGrid"></div>
+            <div class="evs" id="rkEv"></div>
+            <div class="act"><button class="chip go" type="button" id="rkRun">Run the weekly report</button><button class="chip" type="button" id="rkReset">Reset</button></div>
+            <div class="rep" id="rkRep" aria-live="polite" hidden></div>
+            <p class="fine">Tap a cell to filter, or an event to raise its severity. Then run the report twice: same input, same fingerprint. This demo was made for the site. The countries and events are made up, and nothing here comes from the bank.</p>
+          </div></div><span class="lab">Mumbai</span></div>
+        <div class="r rv dm"><span class="lab">Jun – Jul 2024</span><div><b>Areete Business Solutions</b><p>Data Science intern. Built a Flask app that finds and numbers the cows in dairy-farm video with YOLOv8, records what each one is doing and stores the labels on AWS S3. Used on footage from partner farms.</p>
+          <div class="inst" id="cows">
+            <div class="ihd"><span class="lab">Label the herd</span><span class="lab" id="cowN" aria-live="polite">Not scanned</span></div>
+            <div class="field" id="herd"></div>
+            <div class="act"><button class="chip go" type="button" id="cowGo">Find the cows</button></div>
+            <p class="cowlog" id="cowLog" hidden></p>
+            <p class="fine">Tap a box to change what that cow is doing. This is a drawing of the workflow; no model or farm footage runs here.</p>
+          </div></div><span class="lab">Remote</span></div>
         <div class="r rv"><span class="lab">Co-founder</span><div><b>GRID11</b><p>D2C football jersey brand. 2,000+ units sold; built and run the FastAPI ERP.</p></div><a class="lab" href="https://grid11.in" target="_blank" rel="noopener" style="text-decoration:none">grid11.in ↗</a></div>
-        <div class="r rv"><span class="lab">2022 – 2027</span><div><b>BITS Pilani, Hyderabad</b><p>M.Sc. Economics + B.E. Mechanical Engineering, Finance minor. Core member, Wall Street &amp; Traders Club. Bloomberg Market Concepts, Bloomberg Finance Fundamentals, NISM VIII.</p></div><span class="lab">Degree</span></div>
+        <div class="r rv"><span class="lab">2022 – 2027</span><div><b>BITS Pilani, Hyderabad</b><p>M.Sc. Economics + B.E. Mechanical Engineering, Finance minor. Core member, Wall Street &amp; Traders Club. CFA Level I candidate, May 2027. Bloomberg Market Concepts, Bloomberg Finance Fundamentals, NISM VIII.</p></div><span class="lab">Degree</span></div>
       </div>
     </div>
   </section>
 
   <section id="contact" class="contact" style="padding-top:0">
     <div class="wrap">
-      <span class="lab">Open to credit risk, market risk &amp; quant roles</span>
+      <span class="lab">Open to credit risk, market risk &amp; quant roles from mid-2027</span>
       <h2>Let’s talk<br><span>risk.</span></h2>
       <div class="mail"><code id="em">arneymar1973@gmail.com</code><button class="btn pri mag" type="button" data-copy="em">Copy email</button><a class="btn mag" href="https://github.com/JustASudoNooB" target="_blank" rel="noopener">GitHub ↗</a></div>
     </div>
@@ -605,22 +614,52 @@ function sip(){
  ["sipAmt","sipYrs","sipMu","sipVol"].forEach(id=>$(id).addEventListener("input",run));drawers.push(run);run();
 }
 
-/* ---------- GSTIN ---------- */
-const AL="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-const ST={"01":"Jammu & Kashmir","02":"Himachal Pradesh","03":"Punjab","04":"Chandigarh","05":"Uttarakhand","06":"Haryana","07":"Delhi","08":"Rajasthan","09":"Uttar Pradesh","10":"Bihar","11":"Sikkim","12":"Arunachal Pradesh","13":"Nagaland","14":"Manipur","15":"Mizoram","16":"Tripura","17":"Meghalaya","18":"Assam","19":"West Bengal","20":"Jharkhand","21":"Odisha","22":"Chhattisgarh","23":"Madhya Pradesh","24":"Gujarat","26":"Dadra & Nagar Haveli and Daman & Diu","27":"Maharashtra","29":"Karnataka","30":"Goa","31":"Lakshadweep","32":"Kerala","33":"Tamil Nadu","34":"Puducherry","35":"Andaman & Nicobar","36":"Telangana","37":"Andhra Pradesh","38":"Ladakh","97":"Other Territory"};
-const PT={P:"Individual",C:"Company",H:"HUF",F:"Firm / LLP",A:"AOP",T:"Trust",B:"BOI",L:"Local authority",J:"Artificial juridical person",G:"Government"};
-function chk(s){let t=0;for(let i=0;i<14;i++){const p=AL.indexOf(s[i])*(i%2?2:1);t+=Math.floor(p/36)+p%36;}return AL[(36-t%36)%36];}
-function gst(){
- const inp=$("gst");if(!inp)return;
- function run(){
-  const s=inp.value.toUpperCase().replace(/[^0-9A-Z]/g,"").slice(0,15);if(inp.value!==s)inp.value=s;
-  const cells=$("gstCells");if(cells){cells.innerHTML="";const exp=s.length>=14?chk(s):null;for(let i=0;i<15;i++){const e=document.createElement("span");e.textContent=s[i]||"·";e.className=i<2?"g-state":i<12?"g-pan":i<14?"g-ent":"g-chk";if(i===14&&s.length===15&&s[14]!==exp)e.className="g-bad";cells.appendChild(e);}}
-  const ok=/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(s),exp=s.length>=14?chk(s):null,v=$("gstV");
-  set("gS",s.length>=2?(ST[s.slice(0,2)]||"Unknown code "+s.slice(0,2)):"–");set("gP",s.length>=12?s.slice(2,12)+" · "+(PT[s[5]]||"type "+s[5]):"–");set("gC",exp?(s[14]?s[14]+" (expected "+exp+")":"expected "+exp):"–");
-  let cls="",msg="";if(s.length<15)msg=(15-s.length)+" characters to go";else if(!ok){cls="bad";msg="Wrong format for a GSTIN";}else if(s[14]!==exp){cls="bad";msg="Checksum fails: last character should be "+exp;}else if(!ST[s.slice(0,2)]){cls="bad";msg="Checksum passes, but the state code is not recognised";}else{cls="ok";msg="Checksum passes";}
-  if(v){v.className="gst-verdict "+cls;v.lastElementChild.textContent=msg;}
+/* ---------- risk monitor demo: invented countries and events ---------- */
+function riskDemo(){
+ if(!$("rk"))return;
+ const C=["Norvia","Calder","Ostara","Tamrin","Velmora"],T=["Policy","Credit","Market","Supply","Cyber"],I=["All","Banks","Energy","Shipping","Tech"];
+ const BASE=[["Norvia","Policy","Energy",4,"Snap election called after budget vote fails"],["Norvia","Market","Banks",3,"Currency falls 4% in two days"],["Calder","Credit","Banks",5,"Mid-size lender misses a bond payment"],["Calder","Policy","Tech",2,"New data rules proposed for foreign firms"],["Ostara","Supply","Shipping",4,"Main port closed by a dock strike"],["Ostara","Market","Energy",3,"Gas price doubles in a week"],["Tamrin","Cyber","Banks",3,"Payment system offline for six hours"],["Tamrin","Supply","Tech",2,"Chip deliveries delayed by a month"],["Velmora","Credit","Energy",3,"State utility put on downgrade watch"],["Velmora","Policy","Shipping",1,"Talks on a sea border resume"],["Velmora","Cyber","Tech",4,"Cloud provider breach hits 40 firms"]];
+ let sev=BASE.map(e=>e[3]),ind="All",min=1,cell=null;
+ const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;if(t==="button")e.type="button";return e;};
+ const live=()=>BASE.map((e,i)=>i).filter(i=>(ind==="All"||BASE[i][2]===ind)&&sev[i]>=min);
+ const chips=I.map(n=>{const b=mk("button","chip",n);b.onclick=()=>{ind=n;cell=null;draw();};$("rkInd").appendChild(b);return b;});
+ const grid=$("rkGrid"),cells={};grid.appendChild(mk("span"));T.forEach(t=>grid.appendChild(mk("span","h",t)));
+ C.forEach(c=>{grid.appendChild(mk("span","",c));T.forEach(t=>{const k=c+"|"+t,b=mk("button");b.onclick=()=>{cell=cell===k?null:k;draw();};cells[k]=b;grid.appendChild(b);});});
+ const rows=BASE.map((e,i)=>{const b=mk("button");b.append(mk("span","",e[4]),mk("small","",e[0]+" · "+e[1]+" · "+e[2]),mk("em"));b.onclick=()=>{sev[i]=sev[i]%5+1;if(sev[i]<min){min=1;$("rkMin").value=1;}draw();};return b;});
+ const none=mk("small","","No events match. Lower the severity or pick another industry.");none.style.padding="12px 0";
+ const ev=$("rkEv");rows.forEach(r=>ev.appendChild(r));ev.appendChild(none);
+ function draw(){
+  const L=live(),cellHas=k=>L.filter(i=>BASE[i][0]+"|"+BASE[i][1]===k);if(cell&&!cellHas(cell).length)cell=null;
+  chips.forEach(b=>b.setAttribute("aria-pressed",b.textContent===ind));$("rkMinO").textContent=min;
+  Object.entries(cells).forEach(([k,b])=>{const m=Math.max(0,...cellHas(k).map(i=>sev[i]));b.textContent=m||"";b.className=m?"s"+m:"";b.disabled=!m;b.setAttribute("aria-pressed",cell===k);b.setAttribute("aria-label",k.replace("|",", ")+(m?", severity "+m:", no events"));});
+  const S=cell?cellHas(cell):L,top=S.slice().sort((a,b)=>BASE[b][3]-BASE[a][3]||a-b).slice(0,4);
+  rows.forEach((r,i)=>{r.style.display=top.includes(i)?"":"none";r.style.order=top.indexOf(i);r.lastChild.textContent=sev[i]+" / 5";});none.style.display=top.length?"none":"";
  }
- inp.addEventListener("input",run);document.querySelectorAll("[data-gst]").forEach(b=>b.addEventListener("click",()=>{inp.value=b.dataset.gst;run();}));run();
+ let last="",runs=0;
+ $("rkRun").onclick=()=>{
+  const L=live().sort((a,b)=>sev[b]-sev[a]||a-b),txt=L.map(i=>BASE[i].slice(0,3).join(",")+","+sev[i]).join(";")+"|"+ind+"|"+min;let h=2166136261;for(const c of txt)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;
+  const f=h.toString(16).padStart(8,"0"),hi=L.filter(i=>sev[i]>=4),r=$("rkRep"),line=(x,t)=>{const d=mk("div");d.append(t?mk(t,"",x):x);r.appendChild(d);};r.hidden=false;r.textContent="";runs++;
+  line(L.length?L.length+(L.length===1?" event":" events")+" in "+(n=>n+(n===1?" country, ":" countries, "))(new Set(L.map(i=>BASE[i][0])).size)+hi.length+" at severity 4 or above.":"No events in scope this week.");
+  if(L.length)line("Top item: "+BASE[L[0]][4]+" ("+BASE[L[0]][0]+", "+sev[L[0]]+" / 5).");
+  line("run "+runs+" · fingerprint "+f+(last?(last===f?" · identical to the last run":" · input changed since the last run"):""),"code");last=f;
+ };
+ $("rkMin").addEventListener("input",e=>{min=+e.target.value;draw();});
+ $("rkReset").onclick=()=>{sev=BASE.map(e=>e[3]);ind="All";min=1;cell=null;last="";runs=0;$("rkMin").value=1;$("rkRep").hidden=true;draw();};
+ draw();
+}
+
+/* ---------- herd labelling demo: a drawing, no model ---------- */
+function cowDemo(){
+ const F=$("herd");if(!F)return;
+ const P=[[6,34],[38,24],[68,32],[20,68],[56,66]],L=["standing","eating","lying"],st=P.map(()=>-1);let on=false;
+ const art='<svg viewBox="0 0 90 60" aria-hidden="true"><g class="leg" fill="#cfcabd"><rect x="20" y="36" width="5" height="19"/><rect x="30" y="38" width="5" height="17"/><rect x="54" y="38" width="5" height="17"/><rect x="63" y="36" width="5" height="19"/></g><path d="M15 20Q10 30 13 42" stroke="#cfcabd" stroke-width="2.5" fill="none"/><rect x="14" y="16" width="56" height="26" rx="12" fill="#f2f1ec"/><path d="M24 17q10-3 14 5t-9 9-5-14zM50 26q9-4 12 4t-8 9-4-13z" fill="#23262d"/><g class="head"><rect x="64" y="10" width="17" height="15" rx="6" fill="#f2f1ec"/><rect x="74" y="16" width="9" height="9" rx="4" fill="#e3b7a6"/><path d="M64 12l-6-3 7-2z" fill="#23262d"/><circle cx="73" cy="15" r="1.5" fill="#23262d"/></g></svg>';
+ const B=P.map(([x,y],i)=>{const b=document.createElement("button");b.type="button";b.className="cow "+L[i%3];b.style.left=x+"%";b.style.top=y+"%";b.style.animationDelay=-i*2.1+"s";b.innerHTML=art+"<span></span>";b.disabled=true;b.setAttribute("aria-label","Cow "+(i+1));
+  b.onclick=()=>{st[i]=(st[i]+1)%3;draw();};F.appendChild(b);return b;});
+ function draw(){const n=st.filter(v=>v>=0).length;F.classList.toggle("on",on);
+  B.forEach((b,i)=>{b.disabled=!on;const v=st[i];b.className="cow "+(v<0?L[i%3]:L[v]+" done");b.lastChild.textContent="#"+(i+1)+(v<0?"":" "+L[v]);b.setAttribute("aria-label","Cow "+(i+1)+(v<0?", not labelled":", "+L[v]));});
+  $("cowN").textContent=on?n+" of "+B.length+" labelled":"Not scanned";$("cowGo").textContent=on?"Start again":"Find the cows";
+  const g=$("cowLog");g.hidden=!n;g.textContent="{ "+st.map((v,i)=>v<0?"":'"cow_'+(i+1)+'": "'+L[v]+'"').filter(Boolean).join(", ")+" }";}
+ $("cowGo").onclick=()=>{on=!on;st.fill(-1);draw();};draw();
 }
 
 /* ---------- copy email ---------- */
@@ -631,7 +670,7 @@ function copy(){document.querySelectorAll("[data-copy]").forEach(b=>b.addEventLi
 
 function all(){drawers.forEach(f=>{try{f();}catch(e){}});}
 window.Demos={redraw:all,css,setup,reduce};
-function init(){curve();bond();sip();gst();copy();
+function init(){curve();bond();sip();riskDemo();cowDemo();copy();
  let rt;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(all,80);});
  try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",all);}catch(e){}
  new MutationObserver(all).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
